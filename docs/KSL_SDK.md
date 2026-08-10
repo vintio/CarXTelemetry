@@ -28,17 +28,25 @@ is pinned as the `external/ksl-sdk` Git submodule. Important paths are:
 
 ## Local Development
 
-KSL developer mode can load a test build from a ZIP archive placed in the
-game's `kino/dev` directory:
+KSL developers can load a raw `.dll` mod from `kino/mods`. KSL searches the
+root of that directory and one folder level below it, so the development build
+is deployed as:
 
 ```text
-Steam/steamapps/common/CarX Drift Racing Online/kino/dev
+kino/mods/CarXTelemetry/CarXTelemetry.dll
 ```
 
-Use this path for rapid local testing. Maykr and the private `.kmc` key are
-needed for distributable `.ksm` releases, not for every development build.
-The ZIP creation and deployment step will be automated once the mod project
-and its final archive layout are in place.
+## Updater Archive
+
+Updater testing is a different process. First build the distributable `.ksm`
+with Maykr and the private `.kmc` key. Then place that build and any required
+files into a ZIP with the same hierarchy they must have after extraction.
+KSL recommends an uncompressed ZIP. Its Devtools can test the archive's
+unpacking, installation, and update process before the archive is attached to
+a GitHub release.
+
+Release tags must use `v*.*.*`, for example `v0.1.0`. KSL treats the newest
+compatible release tag as the latest mod version.
 
 ## Updating the SDK
 

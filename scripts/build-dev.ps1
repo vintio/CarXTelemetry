@@ -1,7 +1,7 @@
 param(
 	[ValidateSet("Debug", "Release")]
 	[string]$Configuration = "Debug",
-	[string]$KinoDevDir
+	[string]$KinoModsDir
 )
 
 $ErrorActionPreference = "Stop"
@@ -13,20 +13,19 @@ if (-not (Test-Path -LiteralPath $localProps)) {
 }
 
 [xml]$props = Get-Content -LiteralPath $localProps
-if ([string]::IsNullOrWhiteSpace($KinoDevDir)) {
-	$KinoDevDir = [string]$props.Project.PropertyGroup.KinoDevDir
+if ([string]::IsNullOrWhiteSpace($KinoModsDir)) {
+	$KinoModsDir = [string]$props.Project.PropertyGroup.KinoModsDir
 }
 
-if ([string]::IsNullOrWhiteSpace($KinoDevDir)) {
-	throw "KinoDevDir is not configured."
+if ([string]::IsNullOrWhiteSpace($KinoModsDir)) {
+	throw "KinoModsDir is not configured."
 }
 
 $projectPath = Join-Path $repositoryDir "src\CarXTelemetry\CarXTelemetry.csproj"
 $outputDir = Join-Path $repositoryDir "build\$Configuration"
 $assemblyPath = Join-Path $outputDir "CarXTelemetry.dll"
-$packageDir = Join-Path $repositoryDir "build\packages"
-$archivePath = Join-Path $packageDir "CarXTelemetry.zip"
-$deployPath = Join-Path $KinoDevDir "CarXTelemetry.zip"
+$deployDir = Join-Path $KinoModsDir "CarXTelemetry"
+$deployPath = Join-Path $deployDir "CarXTelemetry.dll"
 
 dotnet msbuild $projectPath /t:Build /p:Configuration=$Configuration /p:Platform=AnyCPU /nologo
 if ($LASTEXITCODE -ne 0) {
@@ -37,15 +36,8 @@ if (-not (Test-Path -LiteralPath $assemblyPath)) {
 	throw "Build output was not found: $assemblyPath"
 }
 
-New-Item -ItemType Directory -Path $packageDir -Force | Out-Null
-New-Item -ItemType Directory -Path $KinoDevDir -Force | Out-Null
-if (Test-Path -LiteralPath $archivePath) {
-	Remove-Item -LiteralPath $archivePath -Force
-}
-
-Compress-Archive -LiteralPath $assemblyPath -DestinationPath $archivePath -CompressionLevel Optimal
-Copy-Item -LiteralPath $archivePath -Destination $deployPath -Force
+New-Item -ItemType Directory -Path $deployDir -Force | Out-Null
+Copy-Item -LiteralPath $assemblyPath -Destination $deployPath -Force
 
 Write-Host "Built:    $assemblyPath"
-Write-Host "Packaged: $archivePath"
 Write-Host "Deployed: $deployPath"

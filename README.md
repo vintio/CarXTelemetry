@@ -24,5 +24,10 @@ the local game paths, and run:
 .\scripts\build-dev.ps1
 ```
 
-The script builds the DLL, creates `build/packages/CarXTelemetry.zip`, and
-deploys it to the configured `kino/dev` directory for loading by KSL Devtools.
+The script builds the raw developer DLL and deploys it one level below the
+configured `kino/mods` directory. KSL permits developers to load raw DLL mods.
+
+Release and updater testing is a separate workflow: Maykr first packages the
+DLL as `.ksm`, then that build and any required files are placed in an
+uncompressed ZIP for testing with KSL Devtools and publishing in a GitHub
+release.
