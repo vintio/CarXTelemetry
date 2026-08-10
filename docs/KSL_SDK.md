@@ -26,6 +26,20 @@ is pinned as the `external/ksl-sdk` Git submodule. Important paths are:
 - Package release builds with Maykr and the registered mod's private `.kmc`
   build key. Never commit that key.
 
+## Local Development
+
+KSL developer mode can load a test build from a ZIP archive placed in the
+game's `kino/dev` directory:
+
+```text
+Steam/steamapps/common/CarX Drift Racing Online/kino/dev
+```
+
+Use this path for rapid local testing. Maykr and the private `.kmc` key are
+needed for distributable `.ksm` releases, not for every development build.
+The ZIP creation and deployment step will be automated once the mod project
+and its final archive layout are in place.
+
 ## Updating the SDK
 
 ```powershell
