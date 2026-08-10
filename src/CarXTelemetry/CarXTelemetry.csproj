@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+	<Import Project="..\..\CarXTelemetry.local.props" Condition="Exists('..\..\CarXTelemetry.local.props')" />
+	<PropertyGroup>
+		<Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+		<Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+		<ProjectGuid>{86522416-B5C0-43E7-A98B-78DB18058507}</ProjectGuid>
+		<OutputType>Library</OutputType>
+		<RootNamespace>CarXTelemetry</RootNamespace>
+		<AssemblyName>CarXTelemetry</AssemblyName>
+		<TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+		<LangVersion>9</LangVersion>
+		<FileAlignment>512</FileAlignment>
+		<Deterministic>true</Deterministic>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+		<DebugSymbols>true</DebugSymbols>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+		<OutputPath>..\..\build\Debug\</OutputPath>
+		<BaseIntermediateOutputPath>..\..\build\obj\</BaseIntermediateOutputPath>
+		<DefineConstants>DEBUG;TRACE</DefineConstants>
+		<WarningLevel>4</WarningLevel>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+		<DebugType>pdbonly</DebugType>
+		<Optimize>true</Optimize>
+		<OutputPath>..\..\build\Release\</OutputPath>
+		<BaseIntermediateOutputPath>..\..\build\obj\</BaseIntermediateOutputPath>
+		<DefineConstants>TRACE</DefineConstants>
+		<WarningLevel>4</WarningLevel>
+	</PropertyGroup>
+	<Target Name="ValidateLocalReferences" BeforeTargets="ResolveReferences">
+		<Error Condition="!Exists('$(GameManagedDir)\UnityEngine.CoreModule.dll')" Text="Set GameManagedDir in CarXTelemetry.local.props to the game's Managed directory." />
+	</Target>
+	<ItemGroup>
+		<Reference Include="KSL.API">
+			<HintPath>..\..\external\ksl-sdk\sdk\API\KSL.API.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="System" />
+		<Reference Include="System.Core" />
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Include="Properties\AssemblyInfo.cs" />
+		<Compile Include="TelemetryMod.cs" />
+	</ItemGroup>
+	<Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

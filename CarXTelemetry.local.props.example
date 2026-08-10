@@ -1,0 +1,6 @@
+<Project>
+	<PropertyGroup>
+		<GameManagedDir>D:\Games\Steam\steamapps\common\CarX Drift Racing Online\Drift Racing Online_Data\Managed</GameManagedDir>
+		<KinoDevDir>D:\Games\Steam\steamapps\common\CarX Drift Racing Online\kino\dev</KinoDevDir>
+	</PropertyGroup>
+</Project>
