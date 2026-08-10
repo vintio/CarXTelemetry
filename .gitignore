@@ -5,3 +5,7 @@ obj/
 *.suo
 *.ksp
 *.key
+*.kmc
+
+# Local game/developer configuration
+CarXTelemetry.local.props
